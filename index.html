@@ -187,6 +187,22 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px;}
   .practical-grid{grid-template-columns:1fr 1fr;}
 }
 
+/* Booking */
+#booking{background:var(--maroon-dark);color:var(--on-dark);padding:76px 0;}
+.booking-head{max-width:600px;margin-bottom:34px;}
+.booking-head h2{font-size:clamp(28px,5vw,42px);margin-bottom:10px;text-transform:uppercase;color:#fff;}
+.booking-head p{color:var(--on-dark-muted);font-size:16px;}
+.booking-form{background:rgba(0,0,0,.16);border:1px solid rgba(var(--gold-rgb),.3);border-radius:8px;padding:clamp(18px,4vw,32px);max-width:680px;}
+.booking-grid{display:grid;gap:16px;margin-bottom:22px;}
+.booking-form label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);}
+.booking-form input,.booking-form select{font-family:'Work Sans',sans-serif;font-size:16px;font-weight:500;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(var(--gold-rgb),.4);border-radius:4px;padding:12px 14px;min-height:48px;}
+.booking-form input::placeholder{color:var(--on-dark-muted);}
+.booking-form input:focus,.booking-form select:focus{outline:2px solid var(--gold);outline-offset:2px;}
+.booking-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BE9A5D' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px;}
+.booking-form select option{background:var(--maroon-dark);color:#fff;}
+.booking-note{margin-top:16px;font-size:13px;color:var(--on-dark-muted);}
+@media (min-width:640px){ .booking-grid{grid-template-columns:1fr 1fr;} }
+
 /* Legal stub */
 #legal{background:var(--cream2);padding:36px 0;font-size:13px;color:var(--muted);}
 #legal h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin-bottom:8px;font-weight:800;}
@@ -210,6 +226,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px;}
       <a href="#menu" data-i18n="nav_menu">Carta</a>
       <a href="#story" data-i18n="nav_story">Historia</a>
       <a href="#practical" data-i18n="nav_practical">Cómo Llegar</a>
+      <a href="#booking" data-i18n="nav_booking">Reservas</a>
     </div>
     <div class="nav-right">
       <div class="lang">
@@ -227,6 +244,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px;}
   <a href="#menu" data-i18n="nav_menu">Carta</a>
   <a href="#story" data-i18n="nav_story">Historia</a>
   <a href="#practical" data-i18n="nav_practical">Cómo Llegar</a>
+  <a href="#booking" data-i18n="nav_booking">Reservas</a>
   <a href="tel:+34619179228" data-i18n="nav_call">Llamar</a>
   <div class="lang">
     <button type="button" data-lang="es">ES</button>
@@ -482,6 +500,40 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px;}
   </div>
 </section>
 
+<section id="booking">
+  <div class="wrap">
+    <div class="booking-head" data-reveal>
+      <div class="eyebrow on-dark" data-i18n="booking_label">RESERVAS</div>
+      <h2 data-i18n="booking_headline">Reserva tu Mesa</h2>
+      <p data-i18n="booking_sub">Dinos cuándo venís y os confirmamos por WhatsApp.</p>
+    </div>
+    <form class="booking-form" id="bookingForm" data-reveal>
+      <div class="booking-grid">
+        <label>
+          <span data-i18n="booking_name">Nombre</span>
+          <input type="text" id="bk-name" name="name" required autocomplete="name">
+        </label>
+        <label>
+          <span data-i18n="booking_people">Personas</span>
+          <input type="number" id="bk-people" name="people" min="1" max="70" value="2" required>
+        </label>
+        <label>
+          <span data-i18n="booking_date">Fecha</span>
+          <input type="date" id="bk-date" name="date" required>
+        </label>
+        <label>
+          <span data-i18n="booking_time">Hora</span>
+          <select id="bk-time" name="time" required>
+            <option value="" data-i18n="booking_time_placeholder">Elige hora</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-solid" data-i18n="booking_submit">Reservar por WhatsApp</button>
+      <p class="booking-note" data-i18n="booking_note">También puedes reservar llamando al 93 407 01 09 / 619 179 228.</p>
+    </form>
+  </div>
+</section>
+
 <section id="legal">
   <div class="wrap">
     <h2 data-i18n="footer_legal">Aviso Legal</h2>
@@ -505,7 +557,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px;}
 <script>
 const I18N = {
   es: {
-    nav_menu:"Carta", nav_story:"Historia", nav_practical:"Cómo Llegar", nav_call:"Llamar",
+    nav_menu:"Carta", nav_story:"Historia", nav_practical:"Cómo Llegar", nav_booking:"Reservas", nav_call:"Llamar",
     hero_since:"Desde 1978 · Plaça d'Eivissa",
     hero_tagline:"Tapas, marisco y vermut, en la barra de siempre.",
     hero_cta_menu:"Ver la Carta", hero_cta_call:"Llamar +34 619 179 228",
@@ -524,12 +576,16 @@ const I18N = {
     hours_title:"Horario",
     day_mon:"Lunes", day_tue:"Martes", day_wed:"Miércoles", day_thu:"Jueves", day_fri:"Viernes", day_sat:"Sábado", day_sun:"Domingo",
     address_title:"Dirección", metro_note:"Metro Horta, L5", map_link_text:"Ver en Google Maps",
+    booking_label:"RESERVAS", booking_headline:"Reserva tu Mesa", booking_sub:"Dinos cuándo venís y os confirmamos por WhatsApp.",
+    booking_name:"Nombre", booking_people:"Personas", booking_date:"Fecha", booking_time:"Hora", booking_time_placeholder:"Elige hora",
+    booking_submit:"Reservar por WhatsApp", booking_note:"También puedes reservar llamando al 93 407 01 09 / 619 179 228.",
+    booking_msg:"Hola, querría reservar mesa para {people} personas el {date} a las {time}. Nombre: {name}.",
     footer_legal:"Aviso Legal", footer_privacy:"Privacidad y Cookies",
     legal_body:"Casa Júlia, Plaça d'Eivissa 4, 08032 Barcelona. Esta página es una versión de demostración. No se recopilan datos personales de quienes la visitan. Para cualquier consulta, contacta por teléfono o visítanos en persona.",
     footer_bottom:"© 2026 Casa Júlia. Tapas y marisco en Horta-Guinardó, Barcelona."
   },
   ca: {
-    nav_menu:"Carta", nav_story:"Història", nav_practical:"Com Arribar", nav_call:"Trucar",
+    nav_menu:"Carta", nav_story:"Història", nav_practical:"Com Arribar", nav_booking:"Reserves", nav_call:"Trucar",
     hero_since:"Des de 1978 · Plaça d'Eivissa",
     hero_tagline:"Tapes, marisc i vermut, a la barra de sempre.",
     hero_cta_menu:"Veure la Carta", hero_cta_call:"Trucar +34 619 179 228",
@@ -548,12 +604,16 @@ const I18N = {
     hours_title:"Horari",
     day_mon:"Dilluns", day_tue:"Dimarts", day_wed:"Dimecres", day_thu:"Dijous", day_fri:"Divendres", day_sat:"Dissabte", day_sun:"Diumenge",
     address_title:"Adreça", metro_note:"Metro Horta, L5", map_link_text:"Veure a Google Maps",
+    booking_label:"RESERVES", booking_headline:"Reserva la teva Taula", booking_sub:"Digues-nos quan veniu i us confirmem per WhatsApp.",
+    booking_name:"Nom", booking_people:"Persones", booking_date:"Data", booking_time:"Hora", booking_time_placeholder:"Tria hora",
+    booking_submit:"Reservar per WhatsApp", booking_note:"També pots reservar trucant al 93 407 01 09 / 619 179 228.",
+    booking_msg:"Hola, voldria reservar taula per a {people} persones el {date} a les {time}. Nom: {name}.",
     footer_legal:"Avís Legal", footer_privacy:"Privacitat i Cookies",
     legal_body:"Casa Júlia, Plaça d'Eivissa 4, 08032 Barcelona. Aquesta pàgina és una versió de demostració. No es recullen dades personals de qui la visita. Per a qualsevol consulta, contacta per telèfon o visita'ns en persona.",
     footer_bottom:"© 2026 Casa Júlia. Tapes i marisc a Horta-Guinardó, Barcelona."
   },
   en: {
-    nav_menu:"Menu", nav_story:"Story", nav_practical:"Getting Here", nav_call:"Call",
+    nav_menu:"Menu", nav_story:"Story", nav_practical:"Getting Here", nav_booking:"Booking", nav_call:"Call",
     hero_since:"Since 1978 · Plaça d'Eivissa",
     hero_tagline:"Tapas, seafood and vermouth, at the same old bar.",
     hero_cta_menu:"See the Menu", hero_cta_call:"Call +34 619 179 228",
@@ -572,6 +632,10 @@ const I18N = {
     hours_title:"Hours",
     day_mon:"Monday", day_tue:"Tuesday", day_wed:"Wednesday", day_thu:"Thursday", day_fri:"Friday", day_sat:"Saturday", day_sun:"Sunday",
     address_title:"Address", metro_note:"Horta Metro, Line 5", map_link_text:"View on Google Maps",
+    booking_label:"BOOKING", booking_headline:"Reserve a Table", booking_sub:"Tell us when you're coming and we'll confirm on WhatsApp.",
+    booking_name:"Name", booking_people:"People", booking_date:"Date", booking_time:"Time", booking_time_placeholder:"Choose a time",
+    booking_submit:"Book via WhatsApp", booking_note:"You can also book by calling 93 407 01 09 / 619 179 228.",
+    booking_msg:"Hi, I'd like to book a table for {people} people on {date} at {time}. Name: {name}.",
     footer_legal:"Legal Notice", footer_privacy:"Privacy and Cookies",
     legal_body:"Casa Júlia, Plaça d'Eivissa 4, 08032 Barcelona. This page is a demo version. No personal data is collected from visitors. For any inquiry, contact by phone or visit us in person.",
     footer_bottom:"© 2026 Casa Júlia. Tapas and seafood in Horta-Guinardó, Barcelona."
@@ -613,6 +677,37 @@ const io = new IntersectionObserver(function(entries){
   }
 }, { rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+
+const bkTime = document.getElementById('bk-time');
+for(let h = 8; h <= 23; h++){
+  for(let m of [0, 30]){
+    if(h === 8 && m === 0) continue;
+    const hh = String(h).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    const opt = document.createElement('option');
+    opt.value = hh + ':' + mm;
+    opt.textContent = hh + ':' + mm;
+    bkTime.appendChild(opt);
+  }
+}
+
+const bkDate = document.getElementById('bk-date');
+bkDate.min = new Date().toISOString().split('T')[0];
+
+document.getElementById('bookingForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  const name = document.getElementById('bk-name').value.trim();
+  const people = document.getElementById('bk-people').value;
+  const date = document.getElementById('bk-date').value;
+  const time = document.getElementById('bk-time').value;
+  const template = I18N[currentLang].booking_msg;
+  const message = template
+    .replace('{people}', people)
+    .replace('{date}', date)
+    .replace('{time}', time)
+    .replace('{name}', name);
+  window.open('https://wa.me/34619179228?text=' + encodeURIComponent(message), '_blank', 'noopener');
+});
 </script>
 </body>
 </html>
